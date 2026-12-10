@@ -25,7 +25,7 @@ PHONE = "+1 (540) 998-6474"
 
 # Facts that were retired or never verified. None may appear anywhere on the site or résumé.
 RETIRED = [r"0\.84\b", r"0\.866", r"32,017", r"multilingual", r"Banking PII", r"\bReact\b", r"Hugging Face",
-           r"harshilsagrawal@gmail\.com", r"87667", r"\+91", r"under publication", r"\breported\b", r"Run all"]
+           r"harshilsagrawal@gmail\.com", r"87667", r"\+91", r"under publication", r"\breported\b", r"Run all", r"\b3\.60\b"]
 
 APPROVED_DECISIONS = {
     "llm-ordering-platform": [],
@@ -36,7 +36,7 @@ APPROVED_DECISIONS = {
     ],
     "nyc-congestion-pricing": [
         "Compared each route with itself, so a change in which trips people take can't pass for a change in speed. Comparing whole zones gives +2.45%, the inflation this design avoids.",
-        "Re-ran the study with 19 fake toll dates from before the real one. Their spread was 5.7 times what standard clustered errors assume, so the rule written in advance let the placebos set the interval.",
+        "Re-ran the study with 19 fake toll dates from before the real one. Their spread was 5.7 times what clustered standard errors assume, so the rule written in advance let the placebos set the interval.",
     ],
     "nextriage": [
         "The outcome and protected attributes are never model inputs, and nothing ranks an individual physician.",
@@ -68,6 +68,15 @@ RESUME_LINES = [
     "Resolved overlapping matches by strength of evidence, letting checksum validators (SSA, ABA routing, Luhn) outrank spaCy NER confidence, and returned every rejected match with its reason so each redaction can be audited.",
     "Reached 0.977 strict micro-F1 (0.981 precision, 0.974 recall) on 2,070 labeled entities in held-out synthetic documents; the evaluation and 267 pytest tests run on every push in GitHub Actions.",
     "Sharpe ratio of about 1.8",
+    "Co-built, in a team of three, a multi-agent system in which five Claude agents turn a plain-English data request into a tested, versioned pipeline; tests are written before any code, code runs in a locked-down Docker sandbox, and nothing loads until a person approves.",
+    "Completed 7 of 8 benchmark requests in one full run at about $0.06 per request; a plain-code LangGraph state machine owns retries and budgets and is the only component that can write to the database.",
+    "Estimated the effect of NYC's congestion toll on taxi and ride-hail trip speeds with a route-level difference-in-differences design on 544.5M TLC trips, committing the analysis plan to git before computing any result.",
+    "Measured a +1.4% speed change (95% interval -0.8% to +3.6%), not distinguishable from zero, after 19 placebo dates showed that clustered standard errors understated the uncertainty 5.7-fold.",
+    "Co-built, in a team of three, an ER triage decision-support tool that pairs a calibrated severity classifier with an optimizer assigning each patient a bed type, physician type, and time slot, deployed as a Databricks App and covered by 263 tests.",
+    "Lowered the average wait for high-severity patients from 11.4 to 5.4 minutes against a first-come, first-served baseline over 20 simulated nights, while keeping outcome and protected attributes out of the model's inputs.",
+    "Built a Streamlit app that harvests about 1,470 open grants.gov solicitations and proposes a Virginia Tech College of Science faculty team for any of them; code picks the team by a written rule, while the LLM extracts search areas and writes the explanation.",
+    "Scored 0.83 department precision on 13 real solicitations against a 0.69 no-LLM baseline (0.77 vs 0.70 held-out), and caught 8 of 8 planted errors with a code verifier that checks every explanation.",
+    "3.62",
 ]
 
 

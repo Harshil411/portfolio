@@ -15,7 +15,7 @@
 {% block content %}
 <div class="cell md hero" id="top">
     <div class="body">
-        <p class="eyebrow">Resume · updated Nov 2026</p>
+        <p class="eyebrow">Resume · updated Dec 2026</p>
         <h1>Harshil Agrawal</h1>
         <p>M.S. Data Science student at Virginia Tech. Previously a Data &amp; AI Engineering Intern at Prowess Consulting.</p>
         <ul class="c-links">
@@ -34,7 +34,7 @@
         <h2>Education</h2>
         <div class="cv">
             <div><div class="cv-head"><h3>Virginia Tech</h3><p class="cv-when">Aug 2026 – May 2028</p></div><p class="cv-sub">M.S. in Data Science · Blacksburg, VA</p></div>
-            <div><div class="cv-head"><h3>SVKM's NMIMS University, MPSTME, Mumbai</h3><p class="cv-when">Graduated May 2026</p></div><p class="cv-sub">B.Tech in Computer Engineering · GPA 3.60 / 4.0</p></div>
+            <div><div class="cv-head"><h3>SVKM's NMIMS University, MPSTME, Mumbai</h3><p class="cv-when">Graduated May 2026</p></div><p class="cv-sub">B.Tech in Computer Engineering · GPA 3.62 / 4.0</p></div>
         </div>
     </div>
 </div>
@@ -71,12 +71,44 @@
         <h2>Selected projects</h2>
         <div class="cv">
             <div>
+                <div class="cv-head"><h3>Autonomous Data Pipeline Builder</h3><p class="cv-when">2026</p></div>
+                <p class="cv-sub">Python, LangGraph, Claude, MCP, Docker, DuckDB, Streamlit · <a href="https://pipeline-builder.westus2.cloudapp.azure.com" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a> · <a href="https://github.com/Harshil411/autonomous-data-pipeline-builder" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></p>
+                <ul>
+                    <li>Co-built, in a team of three, a multi-agent system in which five Claude agents turn a plain-English data request into a tested, versioned pipeline; tests are written before any code, code runs in a locked-down Docker sandbox, and nothing loads until a person approves.</li>
+                    <li>Completed 7 of 8 benchmark requests in one full run at about $0.06 per request; a plain-code LangGraph state machine owns retries and budgets and is the only component that can write to the database.</li>
+                </ul>
+            </div>
+            <div>
+                <div class="cv-head"><h3>NYC Congestion Pricing Study</h3><p class="cv-when">2026</p></div>
+                <p class="cv-sub">Python, DuckDB, SQL · <a href="https://github.com/Harshil411/nyc-congestion-pricing" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></p>
+                <ul>
+                    <li>Estimated the effect of NYC's congestion toll on taxi and ride-hail trip speeds with a route-level difference-in-differences design on 544.5M TLC trips, committing the analysis plan to git before computing any result.</li>
+                    <li>Measured a +1.4% speed change (95% interval -0.8% to +3.6%), not distinguishable from zero, after 19 placebo dates showed that clustered standard errors understated the uncertainty 5.7-fold.</li>
+                </ul>
+            </div>
+            <div>
                 <div class="cv-head"><h3>Mortgage PII Service</h3><p class="cv-when">2026</p></div>
-                <p class="cv-sub">Python, FastAPI, spaCy, Presidio, Docker · <a href="https://github.com/Harshil411/banking_PII" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></p>
+                <p class="cv-sub">Python, FastAPI, spaCy, Presidio, Docker · <a href="https://github.com/Harshil411/mortgage-pii-service" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></p>
                 <ul>
                     <li>Built a Dockerized NLP service in FastAPI that finds and redacts 19 types of personal data in US mortgage and loan-servicing documents, from SSNs and routing numbers to borrower names, and runs with networking disabled so sensitive text stays on the machine.</li>
                     <li>Resolved overlapping matches by strength of evidence, letting checksum validators (SSA, ABA routing, Luhn) outrank spaCy NER confidence, and returned every rejected match with its reason so each redaction can be audited.</li>
                     <li>Reached 0.977 strict micro-F1 (0.981 precision, 0.974 recall) on 2,070 labeled entities in held-out synthetic documents; the evaluation and 267 pytest tests run on every push in GitHub Actions.</li>
+                </ul>
+            </div>
+            <div>
+                <div class="cv-head"><h3>NexTriage</h3><p class="cv-when">2026</p></div>
+                <p class="cv-sub">Python, scikit-learn, Databricks, Streamlit · <a href="https://github.com/Harshil411/nextriage" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></p>
+                <ul>
+                    <li>Co-built, in a team of three, an ER triage decision-support tool that pairs a calibrated severity classifier with an optimizer assigning each patient a bed type, physician type, and time slot, deployed as a Databricks App and covered by 263 tests.</li>
+                    <li>Lowered the average wait for high-severity patients from 11.4 to 5.4 minutes against a first-come, first-served baseline over 20 simulated nights, while keeping outcome and protected attributes out of the model's inputs.</li>
+                </ul>
+            </div>
+            <div>
+                <div class="cv-head"><h3>Grants Team Builder</h3><p class="cv-when">2026</p></div>
+                <p class="cv-sub">Python, Streamlit, ChromaDB, BM25 · <a href="https://github.com/Harshil411/grants-team-builder" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></p>
+                <ul>
+                    <li>Built a Streamlit app that harvests about 1,470 open grants.gov solicitations and proposes a Virginia Tech College of Science faculty team for any of them; code picks the team by a written rule, while the LLM extracts search areas and writes the explanation.</li>
+                    <li>Scored 0.83 department precision on 13 real solicitations against a 0.69 no-LLM baseline (0.77 vs 0.70 held-out), and caught 8 of 8 planted errors with a code verifier that checks every explanation.</li>
                 </ul>
             </div>
             <div>
@@ -125,7 +157,8 @@
                 <div><dt>Programming</dt><dd>Python, SQL, Java, C, C++, JavaScript</dd></div>
                 <div><dt>Backend</dt><dd>FastAPI, Spring Boot, Spring Cloud, REST API</dd></div>
                 <div><dt>Cloud</dt><dd>Azure, Docker, GitHub Actions, CI/CD</dd></div>
-                <div><dt>Data &amp; ML</dt><dd>Snowflake, SQLite, LSTM, Deep RL, scikit-learn, pandas</dd></div>
+                <div><dt>Data &amp; ML</dt><dd>Snowflake, DuckDB, Databricks, SQLite, scikit-learn, pandas, LSTM, Deep RL, difference-in-differences</dd></div>
+                <div><dt>LLMs &amp; apps</dt><dd>LangGraph, Claude, MCP, Azure OpenAI, Streamlit</dd></div>
             </dl>
         </div>
     </div>
