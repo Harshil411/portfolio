@@ -4,7 +4,7 @@
 {% set code_cells = 4 %}
 {% set m = model_meta %}
 {% set r = presets[0][1] %}
-{% set curl = "curl -X POST https://harshil-portfolio.duckdns.org/predict \\\n  -F temperature=%s -F humidity=%s -F pressure=%s \\\n  -F vibration=%s -F rpm=%s" % (r.temperature, r.humidity, r.pressure, r.vibration, r.rpm) %}
+{% set curl = "curl -X POST https://harshilagrawal.com/predict \\\n  -F temperature=%s -F humidity=%s -F pressure=%s \\\n  -F vibration=%s -F rpm=%s" % (r.temperature, r.humidity, r.pressure, r.vibration, r.rpm) %}
 {% block description %}A live Random Forest defect-prediction model served by FastAPI. Move the sensor sliders and watch it answer, with its held-out accuracy, the baseline it beats, and what drives its predictions.{% endblock %}
 
 {% block toc %}
