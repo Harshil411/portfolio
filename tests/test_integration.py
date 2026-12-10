@@ -135,10 +135,10 @@ class Chrome(unittest.TestCase):
                 self.assertEqual((person["@type"], person["name"]), ("Person", "Harshil Agrawal"))
 
     def test_tabs_link_every_page_and_mark_the_current_one(self):
-        for path, current in [("/", "harshil_agrawal"), ("/demo", "model"), ("/resume", "resume"), ("/no-such-page", None)]:
+        for path, current in [("/", "harshil_agrawal"), ("/demo", "demos"), ("/resume", "resume"), ("/no-such-page", None)]:
             tabs = re.findall(r'<a class="tab[^"]*" href="([^"]+)"([^>]*)><span>(\w+)', PAGES[path])
             with self.subTest(path):
-                self.assertEqual([name for _, _, name in tabs], ["harshil_agrawal", "work", "model", "resume", "contact"])
+                self.assertEqual([name for _, _, name in tabs], ["harshil_agrawal", "work", "demos", "resume", "contact"])
                 self.assertEqual([href for href, _, _ in tabs][1:], ["/#work", "/demo", "/resume", "/#contact"])
                 self.assertEqual([name for _, attrs, name in tabs if 'aria-current="page"' in attrs], [current] if current else [])
 
@@ -257,6 +257,10 @@ class Demo(unittest.TestCase):
     def test_terminal_example_shows_the_real_response(self):
         self.assertIn("curl -X POST https://harshilagrawal.com/predict", self.page)
         self.assertIn(fetch("/predict", PRESETS[0][1], "application/json")[2], text(self.page))
+
+    def test_leads_with_the_pipeline_builder_demo(self):
+        self.assertLess(self.page.index('id="pipeline-builder"'), self.page.index('id="defect-model"'))
+        self.assertIn('href="https://pipeline-builder.westus2.cloudapp.azure.com"', self.page)
 
     def test_has_the_live_cell(self):
         self.assertIn('id="model-cell"', self.page)

@@ -1,26 +1,46 @@
 {% extends "base.html" %}
 {% from "_macros.html" import code, pct, fields, live_cell with context %}
-{% set tab = "model" %}
+{% set tab = "demos" %}
 {% set code_cells = 4 %}
 {% set m = model_meta %}
 {% set r = presets[0][1] %}
 {% set curl = "curl -X POST https://harshilagrawal.com/predict \\\n  -F temperature=%s -F humidity=%s -F pressure=%s \\\n  -F vibration=%s -F rpm=%s" % (r.temperature, r.humidity, r.pressure, r.vibration, r.rpm) %}
-{% block description %}A live Random Forest defect-prediction model served by FastAPI. Move the sensor sliders and watch it answer, with its held-out accuracy, the baseline it beats, and what drives its predictions.{% endblock %}
+{% block description %}Live demos by Harshil Agrawal: a multi-agent data pipeline builder running on Azure, and a Random Forest defect-prediction model served by this site, with its held-out accuracy and what drives its predictions.{% endblock %}
 
 {% block toc %}
-<li class="h1"><a href="#top">Manufacturing defect model</a></li>
-<li class="h2"><a href="#model-cell">Try it</a></li>
-<li class="h2"><a href="#eval">How well it scores</a></li>
-<li class="h2"><a href="#drivers">What drives it</a></li>
-<li class="h2"><a href="#limits">What it can't tell you</a></li>
-<li class="h2"><a href="#api">From a terminal</a></li>
+<li class="h1"><a href="#top">Demos</a></li>
+<li class="h2"><a href="#pipeline-builder">Data pipeline builder</a></li>
+<li class="h2"><a href="#defect-model">Manufacturing defect model</a>
+    <ol>
+        <li class="h3"><a href="#model-cell">Try it</a></li>
+        <li class="h3"><a href="#eval">How well it scores</a></li>
+        <li class="h3"><a href="#drivers">What drives it</a></li>
+        <li class="h3"><a href="#limits">What it can't tell you</a></li>
+        <li class="h3"><a href="#api">From a terminal</a></li>
+    </ol>
+</li>
 {% endblock %}
 
 {% block content %}
 <div class="cell md hero" id="top">
     <div class="body">
-        <p class="eyebrow">model.ipynb · Live model</p>
-        <h1>Manufacturing defect model</h1>
+        <p class="eyebrow">demos.ipynb · Live demos</p>
+        <h1>Demos</h1>
+        <p>Two projects you can use right now: a multi-agent data pipeline builder running on Azure, and a defect-prediction model running on this server. The others are employer-owned, run inside a course workspace or the VT network, or are studies rather than apps, so their write-ups live in <a href="/#work">work.ipynb</a>.</p>
+    </div>
+</div>
+
+<div class="cell md" id="pipeline-builder">
+    <div class="body">
+        <h2>Data pipeline builder</h2>
+        <p>Describe the data you need in plain English, or pick an example. Five Claude agents plan the stages, write tests before any code, write and debug the code in a locked-down Docker sandbox, and check data quality. Nothing loads until you approve it. <span class="note">Builds share a small daily budget across all visitors; once it's used up, past runs stay open to browse.</span></p>
+        <p class="actions"><a class="btn primary" href="https://pipeline-builder.westus2.cloudapp.azure.com" target="_blank" rel="noopener noreferrer">Open the live demo <span aria-hidden="true">↗</span></a><a class="btn" href="https://youtu.be/MUxbjquKBYA" target="_blank" rel="noopener noreferrer">Watch a 90-second run <span aria-hidden="true">↗</span></a><a class="text-link" href="/#pipeline-builder">or read the case study <span aria-hidden="true">→</span></a></p>
+    </div>
+</div>
+
+<div class="cell md" id="defect-model">
+    <div class="body">
+        <h2>Manufacturing defect model</h2>
         <p>This model predicts whether a manufactured part is likely to be defective from five machine-sensor readings. Pick a scenario or move a slider, and the model running on this server answers instantly. <span class="note">It's trained on synthetic data by design, so it shows serving and honest evaluation, not real-factory performance.</span></p>
     </div>
 </div>
