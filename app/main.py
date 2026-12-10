@@ -257,7 +257,7 @@ async def home(request: Request):
 @app.get("/demo", response_class=HTMLResponse)
 async def demo(request: Request):
     # Exactly what `curl` prints for the Normal reading: FastAPI's compact JSON.
-    return page(request, "demo.html", "Live model", api_example=json.dumps(NORMAL, separators=(",", ":")))
+    return page(request, "demo.html", "Demos", api_example=json.dumps(NORMAL, separators=(",", ":")))
 
 
 @app.get("/resume", response_class=HTMLResponse)
