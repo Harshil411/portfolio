@@ -15,7 +15,7 @@ from app.main import NORMAL, PRESETS, PROJECTS, model_meta, predict_reading
 from test_unit import EMAIL, PHONE, RESUME_LINES, RETIRED
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://harshil-portfolio.duckdns.org"
+SITE = "https://harshilagrawal.com"
 PAGES = {}
 
 
@@ -253,7 +253,7 @@ class Demo(unittest.TestCase):
         self.assertEqual(shown, [round(v, 1) for v in expected])
 
     def test_terminal_example_shows_the_real_response(self):
-        self.assertIn("curl -X POST https://harshil-portfolio.duckdns.org/predict", self.page)
+        self.assertIn("curl -X POST https://harshilagrawal.com/predict", self.page)
         self.assertIn(fetch("/predict", PRESETS[0][1], "application/json")[2], text(self.page))
 
     def test_has_the_live_cell(self):

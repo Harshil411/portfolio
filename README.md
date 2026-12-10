@@ -50,7 +50,7 @@ uv pip install -p .venv311 -r requirements-dev.txt && .venv311/bin/playwright in
 `scripts/check_site.py` is a smaller smoke check that also runs against production:
 
 ```bash
-python scripts/check_site.py https://harshil-portfolio.duckdns.org
+python scripts/check_site.py https://harshilagrawal.com
 ```
 
 ## Routes
@@ -113,7 +113,9 @@ One-time setup:
    - `GCP_SSH_HOST`: the VM external IP or hostname
    - `GCP_SSH_USER`: the Linux account that owns `~/portfolio`
 
-Keep the SSH private key only in GitHub Secrets; do not commit it. The workflow verifies the local `/health` endpoint after each deployment. If the VM's ephemeral IP changes, update both the DuckDNS record and `GCP_SSH_HOST`.
+Keep the SSH private key only in GitHub Secrets; do not commit it. The workflow checks `https://harshilagrawal.com/health` after each deployment and recreates Caddy whenever the `Caddyfile` changes.
+
+The site is served at `harshilagrawal.com` (DNS at Spaceship: `A @` and `A www` → the VM's static external IP). Caddy redirects `www.harshilagrawal.com` and the old `harshil-portfolio.duckdns.org` to it. If the VM's IP ever changes, update the Spaceship A records, the DuckDNS record and `GCP_SSH_HOST`.
 
 ### Render
 
@@ -127,4 +129,3 @@ Random Forest trained on 5,000 synthetic manufacturing sensor samples (4,000 tra
 
 - Add blog post engine (Markdown-based)
 - Add privacy-conscious analytics
-- Add custom domain

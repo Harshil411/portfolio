@@ -1,3 +1,7 @@
-harshil-portfolio.duckdns.org {
+harshilagrawal.com {
     reverse_proxy portfolio:8000
+}
+
+www.harshilagrawal.com, harshil-portfolio.duckdns.org {
+    redir https://harshilagrawal.com{uri} permanent
 }
