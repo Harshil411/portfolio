@@ -29,6 +29,23 @@ RETIRED = [r"0\.84\b", r"0\.866", r"32,017", r"multilingual", r"Banking PII", r"
 
 APPROVED_DECISIONS = {
     "llm-ordering-platform": [],
+    "pipeline-builder": [
+        "The orchestrator is a plain-code LangGraph state machine that owns order, retries and budgets, and it is the only component allowed to write to the final database.",
+        "The debugger can patch code but never the tests, so a stage passes only by meeting checks written before it.",
+        "Every passing stage is a git commit, so the pipeline re-runs from scratch with no model and gives byte-for-byte the same result.",
+    ],
+    "nyc-congestion-pricing": [
+        "Compared each route with itself, so a change in which trips people take can't pass for a change in speed. Comparing whole zones gives +2.45%, the inflation this design avoids.",
+        "Re-ran the study with 19 fake toll dates from before the real one. Their spread was 5.7 times what standard clustered errors assume, so the rule written in advance let the placebos set the interval.",
+    ],
+    "nextriage": [
+        "The outcome and protected attributes are never model inputs, and nothing ranks an individual physician.",
+        "Pinned scikit-learn in the Databricks bundle to the local version, so the workspace and a laptop fit the same model and report the same numbers.",
+    ],
+    "grants-team-builder": [
+        "The LLM never picks a team member. Code does, so every team is reproducible and each member links to the papers behind the pick.",
+        "A code verifier checks every explanation against the team it describes, and it caught 8 of 8 planted errors, from an invented number to a borrowed citation.",
+    ],
     "salesvitals": [
         "Served insights from a versioned SQLite snapshot instead of live warehouse reads, trading data freshness for zero recurring query cost on the delivery path.",
         "Validated snapshots in GitHub Actions so a bad build fails before it reaches the field team.",
@@ -64,15 +81,17 @@ class ProjectFacts(unittest.TestCase):
     def test_projects_appear_in_order_with_the_confirmed_metrics(self):
         self.assertEqual(
             [(p["slug"], p["no"], p["metric"]["value"]) for p in main.PROJECTS],
-            [("llm-ordering-platform", "01", "10,000+"), ("salesvitals", "02", "0"), ("mortgage-pii", "03", "0.977"),
-             ("lstm-drl-trading", "04", "~1.8"), ("defect-prediction", "05", "0.881")],
+            [("llm-ordering-platform", "01", "10,000+"), ("pipeline-builder", "02", "7 of 8"), ("nyc-congestion-pricing", "03", "+1.4%"),
+             ("mortgage-pii", "04", "0.977"), ("nextriage", "05", "5.4 min"), ("grants-team-builder", "06", "0.83"),
+             ("salesvitals", "07", "0"), ("lstm-drl-trading", "08", "~1.8"), ("defect-prediction", "09", "0.881")],
         )
 
     def test_each_project_says_who_owns_it(self):
         self.assertEqual([p["status"] for p in main.PROJECTS],
-                         ["Employer-owned work", "Employer-owned work", "Open source", "Accepted paper", "Live implementation"])
+                         ["Employer-owned work", "Live demo", "Open source", "Open source", "Open source", "Open source",
+                          "Employer-owned work", "Accepted paper", "Live implementation"])
 
-    def test_decision_lines_are_the_six_approved_ones(self):
+    def test_decision_lines_are_the_approved_ones(self):
         self.assertEqual({p["slug"]: p["decisions"] for p in main.PROJECTS}, APPROVED_DECISIONS)
 
     def test_every_project_has_what_its_case_cell_renders(self):

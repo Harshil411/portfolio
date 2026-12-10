@@ -10,6 +10,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from markupsafe import escape  # Jinja's own escaping, so labels with apostrophes compare as rendered
+
 from _server import start
 from app.main import NORMAL, PRESETS, PROJECTS, model_meta, predict_reading
 from test_unit import EMAIL, PHONE, RESUME_LINES, RETIRED
@@ -201,7 +203,7 @@ class Home(unittest.TestCase):
         self.assertEqual(rows, [(str(i), p["slug"]) for i, p in enumerate(PROJECTS)])
         for p in PROJECTS:
             self.assertIn(f'<td class="r v">{p["metric"]["value"]}</td>', self.page)
-        self.assertIn("5 rows × 4 columns", self.page)
+        self.assertIn(f"{len(PROJECTS)} rows × 4 columns", self.page)
 
     def test_each_project_gets_a_case_cell(self):
         for n, p in enumerate(PROJECTS, 3):
@@ -211,7 +213,7 @@ class Home(unittest.TestCase):
                 cell = cell.group(1)
                 self.assertIn(f'In [<b class="n">{n}</b>]:', cell)
                 self.assertIn(f"Fig. {p['no']} · {p['trace_label']}", cell)
-                self.assertIn(f"<b>{p['metric']['value']}</b><span>{p['metric']['label']}</span>", cell)
+                self.assertIn(f"<b>{p['metric']['value']}</b><span>{escape(p['metric']['label'])}</span>", cell)
                 self.assertIn(f"Stack: {', '.join(p['tags'])}", cell)
                 for words in [p["name"], p["headline"], p["summary"], p["status"], *p["trace"], *p["decisions"]]:
                     self.assertIn(words, text(cell))

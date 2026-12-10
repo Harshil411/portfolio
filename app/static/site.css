@@ -205,7 +205,7 @@ code { font-family: var(--mono); }  /* the UA's bare `monospace` would win over 
 @keyframes node { 30% { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent); } }
 .case-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; margin: 18px 0 0; }
 .metric { display: flex; align-items: baseline; gap: 10px; margin: 0; }
-.metric b { font: 600 1.55rem/1 var(--mono); letter-spacing: -.02em; }
+.metric b { font: 600 1.55rem/1 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
 .metric span { font-size: .9rem; color: var(--ink-2); }
 .stack { margin: 0; font: 400 .8rem/1.5 var(--mono); }
 .case-foot { display: grid; gap: 6px; margin-top: 14px; }
