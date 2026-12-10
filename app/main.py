@@ -81,7 +81,7 @@ PROJECTS = [
         "summary": "Five Claude agents plan the stages, write tests before any code exists, write the code, debug it and check data quality. The code runs in a locked-down Docker sandbox, and the result waits in a staging table until a person approves the load. Built with Siddharth Pal and Vasu Patel.",
         "trace_label": "Build loop",
         "trace": ["Plain-English request", "Tests before code", "Docker sandbox run", "Approved load"],
-        "metric": {"value": "7 of 8", "label": "benchmark requests completed in one full run, at about $0.06 per run", "short": "benchmark requests completed"},
+        "metric": {"value": "7 of 8", "label": "benchmark requests completed in one full run, at about $0.06 per request", "short": "benchmark requests completed"},
         "context": "ADS 5984 Agentic AI in Practice, Virginia Tech · team of three",
         "tags": ["LangGraph", "Claude", "MCP", "Docker", "DuckDB", "Streamlit"],
         "status": "Live demo",
@@ -114,7 +114,7 @@ PROJECTS = [
         "links": [{"label": "View repository", "href": "https://github.com/Harshil411/nyc-congestion-pricing", "external": True}],
         "decisions": [
             "Compared each route with itself, so a change in which trips people take can't pass for a change in speed. Comparing whole zones gives +2.45%, the inflation this design avoids.",
-            "Re-ran the study with 19 fake toll dates from before the real one. Their spread was 5.7 times what standard clustered errors assume, so the rule written in advance let the placebos set the interval.",
+            "Re-ran the study with 19 fake toll dates from before the real one. Their spread was 5.7 times what clustered standard errors assume, so the rule written in advance let the placebos set the interval.",
         ],
     },
     {
@@ -162,7 +162,7 @@ PROJECTS = [
         "summary": "A Streamlit app that harvests about 1,470 open grants.gov solicitations and proposes a College of Science faculty team for any one of them, linking each member to the publications that got them picked. Code picks the team by a written rule, so the same inputs give the same team. The LLM turns the solicitation into search areas and writes the explanation.",
         "trace_label": "Team-building path",
         "trace": ["grants.gov solicitation", "LLM search areas", "Rule-based team", "Checked explanation"],
-        "metric": {"value": "0.83", "label": "department precision on 13 real solicitations (0.77 on the held-out ones), against 0.69 for a no-LLM baseline", "short": "department precision, baseline 0.69"},
+        "metric": {"value": "0.83", "label": "department precision on 13 real solicitations, against 0.69 for a no-LLM baseline (0.77 vs 0.70 on the held-out ones)", "short": "department precision, baseline 0.69"},
         "context": "ADS 5984 Agentic AI in Practice, Virginia Tech",
         "tags": ["Python", "Streamlit", "ChromaDB", "BM25"],
         "status": "Open source",
